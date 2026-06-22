@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(node dist/index.js)",
+      "Bash(curl -s http://localhost:3000/health)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(curl -s http://localhost:3000/trades)",
+      "Bash(curl -s -X POST http://localhost:3000/webhook -H \"Content-Type: application/json\" -d '{\"action\":\"buy\",\"symbol\":\"BTC/USDT\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/webhook -H \"Content-Type: application/json\" -H \"x-webhook-secret: changeme_use_a_random_string\" -d '{\"action\":\"buy\",\"symbol\":\"BTC/USDT\"}')",
+      "Bash(curl -s http://localhost:3000/unknown)",
+      "PowerShell(try { Get-NetTCPConnection -LocalPort 3000 -ErrorAction Stop | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -Confirm:$false } } catch {})",
+      "Bash(curl -s -X POST http://localhost:3000/webhook -H \"Content-Type: application/json\" -H \"x-webhook-secret: changeme_use_a_random_string\" -d '{\"action\":\"buy\",\"symbol\":\"ETH/USDT\",\"amount\":20}')",
+      "Bash(curl -s -X POST http://localhost:3000/webhook -H \"Content-Type: application/json\" -H \"x-webhook-secret: changeme_use_a_random_string\" -d '{\"action\":\"sell\",\"symbol\":\"BTC/USDT\"}')",
+      "PowerShell(Get-Process *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
